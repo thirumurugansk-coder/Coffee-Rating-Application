@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vote for your favourite coffee and see the community leaderboard.">
+    <title>Coffee Rating | Vote for your favourite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="hero">
+            <div class="eyebrow">THE DAILY BREW</div>
+            <h1>Which coffee wins <span>your vote?</span></h1>
+            <p>Pick your favourite. Every click counts, and the leaderboard updates live.</p>
+        </header>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">COMMUNITY POLL</p>
+                <h2>Choose your coffee</h2>
+            </div>
+            <div class="total-pill"><span id="total-votes">0</span> total votes</div>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <section id="coffee-list" class="coffee-grid" aria-label="Coffee voting options">
+            <p class="loading">Loading coffees…</p>
+        </section>
+
+        <section class="leaderboard-panel">
+            <div>
+                <p class="eyebrow">THE RESULTS</p>
+                <h2>Current leaderboard</h2>
+                <p class="muted">Results are saved in the database, even after the server restarts.</p>
+            </div>
+            <div id="leader" class="leader-card">Waiting for votes…</div>
+        </section>
+
+        <footer>Made with Flask & SQLite · Your vote makes the difference ☕</footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
